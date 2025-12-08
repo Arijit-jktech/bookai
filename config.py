@@ -1,15 +1,17 @@
+from typing import Optional
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:Admin123$@localhost:5432/bookai"
-    SECRET_KEY: str = "LtTTTeAQaXadSB4PD_Ec1b9rEnHAWqjmXteN58BTh2k"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60*24
-    OLLAMA_MODEL: str = "qwen3:4b"
-    Title: str = "BookAI"
-    ALGORITHM: str = "HS256"
-    LIMIT: int = 10
+    DATABASE_URL: str
+    SECRET_KEY: str
+    ACCESS_TOKEN_EXPIRE_MINUTES: int
+    OLLAMA_MODEL: str
+    Title: str
+    ALGORITHM: str
+    LIMIT: int
 
     class Config:
         env_file = ".env"
+        env_file_encoding = "utf-8"
 
 settings = Settings()
