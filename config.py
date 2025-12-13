@@ -6,6 +6,9 @@ class Settings(BaseSettings):
     SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int
     OLLAMA_MODEL: str
+    TOKEN_LIMIT: int
+    TEMPERATURE: float
+    TOP_P: float
     Title: str
     ALGORITHM: str
     LIMIT: int

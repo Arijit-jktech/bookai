@@ -10,7 +10,7 @@ router = APIRouter(tags=["summary"])
 
 @router.post("/generate-summary")
 async def generate_summary(payload: dict , user=Depends(get_current_user)):
-    text = payload.get("text",'')
+    text = payload.get("text")
     ai = SummaryService()
     summary = await ai.generate_summary(text)
     return {"summary":summary}

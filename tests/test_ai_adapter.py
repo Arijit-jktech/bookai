@@ -17,9 +17,9 @@ async def test_ai_service_mocked(monkeypatch):
     service = SummaryService()
     result = await service.generate_summary("Hello World")
 
-    # Current implementation returns a dict with 'summary' key
-    assert isinstance(result, dict)
-    assert result.get("summary") == "mocked summary"
+    # New implementation returns the summary string
+    assert isinstance(result, str)
+    assert result == "mocked summary"
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
